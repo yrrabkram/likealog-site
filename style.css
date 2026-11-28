@@ -1,6 +1,6 @@
 :root { color-scheme: dark; --bg: #0b0d1e; --ink: #d9dcf0; --bright: #f2f3fb; --dim: #8a8fb3; --link: #aab4ff; --line: rgba(255,255,255,.09); }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #171733; }
 body {
   margin: 0; color: var(--ink); background: var(--bg);
   background-image: url("img/stars.png"), linear-gradient(#090c1c, #171733);
@@ -9,8 +9,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 /* starry sky that scrolls slower than the page (sky.js); the body background above is the no-JS fallback */
-.has-sky body { background-image: none; }
-.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+.has-sky body { background: transparent; }
+.sky { position: fixed; top: 0; left: 0; right: 0; height: 120vh; height: calc(100lvh + 80px); z-index: -1; pointer-events: none;
   background-image: url("img/stars.png"), linear-gradient(#090c1c, #171733);
   background-size: 900px, 100% 100%; background-position: 0 var(--sky-y, 0px), 0 0; overflow: hidden; }
 .twinkles { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
