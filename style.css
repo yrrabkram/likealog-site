@@ -8,15 +8,21 @@ body {
   font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-/* starry sky that scrolls slower than the page (sky.js); the body background above is the no-JS fallback */
+/* starry sky that scrolls slower than the page (sky.js). The drift is a scroll-driven animation, so the
+   browser moves it in step with scrolling (no JavaScript per frame, no jitter on iPhone). Browsers without
+   scroll-driven animations get a still sky. The body background above is the no-JS fallback. */
 .has-sky body { background: transparent; }
-.sky { position: fixed; top: 0; left: 0; right: 0; height: 120vh; height: calc(100lvh + 80px); z-index: -1; pointer-events: none;
-  background-image: url("img/stars.png"), linear-gradient(#090c1c, #171733);
-  background-size: 900px, 100% 100%; background-position: 0 var(--sky-y, 0px), 0 0; overflow: hidden; }
-.twinkles { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
-.twinkles i { position: absolute; border-radius: 50%; background: #eef0ff; opacity: .15;
+.sky { position: fixed; top: 0; left: 0; right: 0; height: 120vh; height: calc(100lvh + 80px); z-index: -1;
+  pointer-events: none; overflow: hidden; background: linear-gradient(#090c1c, #171733); }
+.stars { position: absolute; top: 0; left: 0; right: 0; height: calc(100% + var(--drift, 0px));
+  background: url("img/stars.png") 0 0 / 900px; will-change: transform; }
+@supports (animation-timeline: scroll()) {
+  .stars { animation: drift linear both; animation-timeline: scroll(root); }
+}
+@keyframes drift { to { transform: translate3d(0, calc(-1 * var(--drift, 0px)), 0); } }
+.stars i { position: absolute; border-radius: 50%; background: #eef0ff; opacity: .7;
   box-shadow: 0 0 6px 1px rgba(200,205,255,.55); animation: twinkle ease-in-out infinite alternate; }
-@keyframes twinkle { 0% { opacity: .12; transform: scale(.7); } 60% { opacity: .5; } 100% { opacity: .95; transform: scale(1.15); } }
+@keyframes twinkle { from { opacity: .63; transform: scale(.97); } to { opacity: .77; transform: scale(1.03); } }
 main { max-width: 38rem; margin: 0 auto; padding: 3.5rem clamp(1.75rem, 7vw, 3rem) 4rem; }
 h1 { font-size: 1.6rem; font-weight: 600; color: var(--bright); margin: 0 0 .25rem; }
 h2 { font-size: 1.05rem; font-weight: 600; color: var(--bright); margin: 2rem 0 .35rem; }
