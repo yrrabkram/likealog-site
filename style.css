@@ -8,6 +8,11 @@ body {
   font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+/* starry sky that scrolls slower than the page (sky.js); the body background above is the no-JS fallback */
+.has-sky body { background-image: none; }
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("img/stars.png"), linear-gradient(#090c1c, #171733);
+  background-size: 900px, 100% 100%; background-position: 0 var(--sky-y, 0px), 0 0; }
 main { max-width: 38rem; margin: 0 auto; padding: 3.5rem clamp(1.75rem, 7vw, 3rem) 4rem; }
 h1 { font-size: 1.6rem; font-weight: 600; color: var(--bright); margin: 0 0 .25rem; }
 h2 { font-size: 1.05rem; font-weight: 600; color: var(--bright); margin: 2rem 0 .35rem; }
