@@ -45,6 +45,8 @@ footer a { color: var(--dim); }
 .hero h1 .l1 { white-space: nowrap; }
 .hero h1 .l2 { color: #a9aed0; font-weight: 300; }
 .lede { font-size: 1.15rem; color: #b9bdd6; max-width: 30rem; margin-bottom: 2rem; }
+.lede p { margin: 0 0 .85em; }
+.lede p:last-child { margin-bottom: 0; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; }
 .badge { display: inline-flex; flex-direction: column; justify-content: center; height: 3.4rem; padding: 0 1.3rem;
   background: #000; border: 1px solid #5c5f73; border-radius: .7rem; color: #fff; text-decoration: none; line-height: 1.15; }
